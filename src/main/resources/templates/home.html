@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="homePage">
+<head th:replace="~{layout :: head}">
+    <!-- Extra CSS Específico para Home (Insertado en slot extraHead de layout) -->
+    <link th:href="@{/css/home.css}" rel="stylesheet" th:fragment="extraHead">
+</head>
+<body>
+<div th:replace="~{layout :: navbar}"></div>
+
+<!-- Contenido Único Home -->
+<div th:fragment="content" class="fade-in">
+    <!-- Jumbotron -->
+    <div class="jumbotron">
+        <div class="container">
+            <h1 class="display-4">Bienvenido a Alicorp Empleo</h1>
+            <p class="lead">Descubre oportunidades laborales excepcionales en Alicorp. Únete a un equipo líder en innovación y crecimiento. Regístrate y postula hoy a posiciones que impulsan tu carrera.</p>
+            <hr class="my-4">
+            <a class="btn btn-light btn-lg me-3" href="/empleos">
+                <i class="fas fa-search me-1"></i> Explorar Vacantes
+            </a>
+            <a class="btn btn-outline-light btn-lg" href="/register">
+                <i class="fas fa-user-plus me-1"></i> Crear Cuenta
+            </a>
+        </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="container">
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card text-center fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-users card-icon text-primary"></i>
+                        <h5 class="card-title">Gestión de Candidatos</h5>
+                        <p class="card-text">Crea perfiles profesionales completos y conecta con reclutadores de Alicorp. Destaca tus habilidades y experiencia.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card text-center fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-search card-icon text-success"></i>
+                        <h5 class="card-title">Búsqueda Avanzada con IA</h5>
+                        <p class="card-text">Filtra vacantes por ubicación, salario, habilidades y más. Nuestra IA te recomienda oportunidades personalizadas en Alicorp.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card text-center fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-award card-icon text-warning"></i>
+                        <h5 class="card-title">Certificaciones y Crecimiento</h5>
+                        <p class="card-text">Obtén certificaciones reconocidas y recibe recomendaciones para avanzar en tu carrera con Alicorp.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="card text-center fade-in">
+                    <div class="card-body">
+                        <i class="fas fa-rocket card-icon text-info"></i>
+                        <h5 class="card-title">Oportunidades Exclusivas</h5>
+                        <p class="card-text">Accede a vacantes internas y programas de desarrollo en Alicorp. Postula y sé parte de nuestra visión global.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: footer}"></div>
+
+<!-- Extra JS Específico para Home (Insertado en slot extraScripts de layout) -->
+<script th:src="@{/js/home.js}" th:fragment="extraScripts"></script>
+</body>
+</html>

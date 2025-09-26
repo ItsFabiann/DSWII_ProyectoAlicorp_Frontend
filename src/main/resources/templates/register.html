@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <!-- Extra CSS Específico para Register -->
+    <link th:href="@{/css/register.css}" rel="stylesheet" th:fragment="extraHead">
+</head>
+<body>
+<div th:replace="~{layout :: navbar}"></div>
+
+<!-- Contenido Único Register -->
+<div th:fragment="content">
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>Crear Cuenta</h2>
+                <p class="text-muted">Únete a Alicorp Empleo y descubre oportunidades</p>
+            </div>
+            <form th:action="@{/register}" method="post" enctype="multipart/form-data" novalidate>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre Completo</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Ej: juan@ejemplo.com" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="usuario" class="form-label">Usuario</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                        <input type="text" class="form-control" id="usuario" name="usuario" placeholder="Ej: juanperez" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Min 8 caracteres" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">Confirmar Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock-open"></i></span>
+                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Repite contraseña" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="cvFile" class="form-label">CV (Opcional)</label>
+                    <div class="file-upload">
+                        <i class="fas fa-file-upload fa-2x text-success mb-2"></i>
+                        <p class="mb-1">Sube tu CV en PDF</p>
+                        <input type="file" class="form-control form-control-file" id="cvFile" name="cvFile" accept=".pdf">
+                    </div>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms" name="terms" required>
+                    <label class="form-check-label" for="terms">
+                        Acepto los <a href="/terms" target="_blank">Términos y Condiciones</a> y la <a href="/privacy" target="_blank">Política de Privacidad</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-success btn-register">
+                    <i class="fas fa-user-plus me-2"></i>Registrarse
+                </button>
+            </form>
+            <div class="text-center mt-3">
+                <p>¿Ya tienes cuenta? <a href="/login" class="login-link">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: footer}"></div>
+
+<!-- Extra JS Específico para Register -->
+<script th:src="@{/js/register.js}" th:fragment="extraScripts"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+.register-container {
+    min-height: calc(100vh - 152px);  /* Full menos navbar/footer */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #f8f9fa, #d4edda);  /* Sutil verde éxito */
+}
+.register-card {
+    width: 100%;
+    max-width: 450px;  /* Más ancho que login por fields extras */
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(40,167,69,0.15);  /* Shadow verde Alicorp */
+    background: white;
+    transition: all 0.3s ease;
+}
+.register-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(40,167,69,0.2);
+}
+.register-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.register-header i {
+    font-size: 4rem;
+    color: #28a745;  /* Verde success */
+    margin-bottom: 1rem;
+}
+.register-header h2 {
+    color: #155724;  /* Verde oscuro */
+    font-weight: bold;
+}
+.form-control, .form-control-file {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+.form-control:focus, .form-control-file:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.2rem rgba(40,167,69,0.25);  /* Glow verde focus */
+    transform: scale(1.02);
+}
+.form-check-input:checked {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+.btn-register {
+    background: linear-gradient(135deg, #28a745, #1e7e34);  /* Verde gradiente */
+    border: none;
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-register:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40,167,69,0.3);
+    background: linear-gradient(135deg, #1e7e34, #155724);
+}
+.file-upload {
+    border: 2px dashed #28a745;
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+    background: #f8fff9;
+    transition: all 0.3s ease;
+}
+.file-upload:hover {
+    border-color: #155724;
+    background: #e8f5e8;
+}
+.login-link {
+    color: #28a745;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.login-link:hover {
+    color: #155724;
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    .register-card {
+        margin: 1rem;
+        padding: 2rem;
+    }
+    .register-header i {
+        font-size: 3rem;
+    }
+    .file-upload {
+        padding: 1.5rem;
+    }
+}

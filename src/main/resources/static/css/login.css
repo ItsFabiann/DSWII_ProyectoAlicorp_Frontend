@@ -1,0 +1,81 @@
+.login-container {
+    min-height: calc(100vh - 152px);  /* Altura full menos navbar + footer */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);  /* Sutil bg */
+}
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,123,255,0.15);  /* Shadow Alicorp azul */
+    background: white;
+    transition: all 0.3s ease;
+}
+.login-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0,123,255,0.2);
+}
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.login-header i {
+    font-size: 4rem;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+.login-header h2 {
+    color: #0056b3;
+    font-weight: bold;
+}
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);  /* Glow azul focus */
+    transform: scale(1.02);
+}
+.form-check-input:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+.btn-login {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,123,255,0.3);
+    background: linear-gradient(135deg, #0056b3, #004085);
+}
+.forgot-link {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+.forgot-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+@media (max-width: 768px) {
+    .login-card {
+        margin: 1rem;
+        padding: 2rem;
+    }
+    .login-header i {
+        font-size: 3rem;
+    }
+}

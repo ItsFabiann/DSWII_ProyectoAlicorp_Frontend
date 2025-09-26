@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}">
+    <!-- Extra CSS Específico para Login -->
+    <link th:href="@{/css/login.css}" rel="stylesheet" th:fragment="extraHead">
+</head>
+<body>
+<div th:replace="~{layout :: navbar}"></div>
+
+<!-- Contenido Único Login -->
+<div th:fragment="content">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-user-lock"></i>
+                <h2>Iniciar Sesión</h2>
+                <p class="text-muted">Accede a tu cuenta Alicorp Empleo</p>
+            </div>
+            <form th:action="@{/login}" method="post" novalidate>
+                <div class="mb-3">
+                    <label for="username" class="form-label">Usuario o Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Ingresa tu usuario" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label" for="remember">Recordarme</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-login">
+                    <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                </button>
+            </form>
+            <div class="text-center mt-3">
+                <a href="/forgot-password" class="forgot-link">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="text-center mt-2">
+                <p>¿No tienes cuenta? <a href="/register" class="forgot-link">Regístrate aquí</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{layout :: footer}"></div>
+
+<!-- Extra JS Específico para Login -->
+<script th:src="@{/js/login.js}" th:fragment="extraScripts"></script>
+</body>
+</html>
